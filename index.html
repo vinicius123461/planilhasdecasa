@@ -216,7 +216,7 @@ background:radial-gradient(circle at 35% 30%,#fff3c4,#f6c344 45%,#c9961a 80%);co
 </section>
 <section class="sec"><div class="wrap"><p class="lbl">Dúvidas</p><h2>Antes de decidir</h2><p class="sub2">Respostas rápidas.</p><div class="faq"><details><summary>Como eu pago?</summary><p>Ao clicar no botão você vai para o checkout seguro e conclui em poucos segundos, por Pix ou cartão. O kit chega no mesmo e-mail da sua compra.</p></details><details><summary>Funciona sem o Planner 2027?</summary><p>Funciona. Mas ele foi feito para usar junto: mesmo visual, mesmo jeito de preencher.</p></details><details><summary>Serve se eu moro sozinho?</summary><p>Sim. O Controle do Cartão, a Lista de Compras e as Contas da Casa servem para qualquer pessoa. O Orçamento do Casal é o bônus para quem divide as contas.</p></details><details><summary>Como recebo?</summary><p>No mesmo e-mail da sua compra, junto com o Planner.</p></details></div>
 <div style="max-width:440px;margin:26px auto 0;text-align:center"><a class="cta" data-ck="up" href="#">SIM! Quero o Kit Casa & Família →</a><button class="no" type="button" data-no>Não, obrigado. Vou controlar só o meu dinheiro.</button></div></div></section>
-<footer class="foot"><strong>Kit Casa & Família 2027</strong><br>Produto digital. Nenhum produto físico será enviado.<br>Reembolso integral em até 7 dias, conforme as condições da plataforma de pagamento.<br>Suporte: [INSERIR E-MAIL DE SUPORTE]<br>Este site não é afiliado ao Facebook nem à Meta.</footer>
+<footer class="foot"><strong>Kit Casa & Família 2027</strong><br>Produto digital. Nenhum produto físico será enviado.<br>Reembolso integral em até 7 dias, conforme as condições da plataforma de pagamento.<br>Este site não é afiliado ao Facebook nem à Meta.</footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dh"><div class="pop">
   <button class="x" id="x" type="button" aria-label="Fechar">×</button>
@@ -227,7 +227,7 @@ background:radial-gradient(circle at 35% 30%,#fff3c4,#f6c344 45%,#c9961a 80%);co
   <ul><li>Orçamento do Casal</li><li>Controle do Cartão de Crédito</li><li>Passo a passo de uso</li></ul>
   <div class="price"><span class="off">-46%</span><div class="was">De <s>R$ 37,00</s> por</div><div class="now">R$ 19,90</div><div class="note">Pagamento único · só aparece agora</div></div>
   <a class="cta" data-ck="down" href="#">Quero a versão essencial →</a>
-  <button class="no" type="button" id="no2">Não quero, ir para o meu acesso</button>
+  <button class="no" type="button" id="no2">Não quero, continuar</button>
 </div></div>
 </div>
 <div id="thanks" hidden>
@@ -249,7 +249,7 @@ background:radial-gradient(circle at 35% 30%,#fff3c4,#f6c344 45%,#c9961a 80%);co
   </div>
   <div class="done" id="done">🎉 Pronto! Seu 2027 está organizado. Agora é só usar 1 vez por semana.</div>
 </div></section>
-<section class="sec" style="padding-top:0"><div class="why"><div class="big">💬</div><div><h3>Precisa de ajuda?</h3><p>Fale com o suporte: [INSERIR E-MAIL DE SUPORTE].</p></div></div></section>
+
 <footer class="foot"><strong>Planner Financeiro 2027</strong><br>Produto digital. Nenhum produto físico será enviado.<br>Reembolso integral em até 7 dias, conforme as condições da plataforma de pagamento.<br>Este site não é afiliado ao Facebook nem à Meta.</footer>
 </div>
 <script>
@@ -279,10 +279,8 @@ background:radial-gradient(circle at 35% 30%,#fff3c4,#f6c344 45%,#c9961a 80%);co
   gift.addEventListener('click', function(){ gift.classList.add('open'); });
   document.getElementById('x').addEventListener('click', function(){ ov.classList.remove('show'); document.body.style.overflow=''; });
   document.getElementById('no2').addEventListener('click', function(){
-    ov.classList.remove('show'); document.body.style.overflow='';
-    document.getElementById('upView').hidden=true; document.getElementById('thanks').hidden=false;
-    window.scrollTo(0,0); try{ history.replaceState(null,'',location.pathname+location.search+'#obrigado'); }catch(e){}
-    if(window.showThanks) window.showThanks();
+    // recusou upsell 1 e downsell 1: segue para o upsell 2 levando as UTMs
+    location.href='https://planilhasdoempreendedor.vercel.app/'+location.search;
   });
   // confete da caixa
   var cols=['#f6c344','#2b6cb0','#16a34a','#ef4444','#60a5fa'];
